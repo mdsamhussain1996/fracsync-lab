@@ -1023,7 +1023,7 @@ canvas {
           <canvas id="cv-a-phase"></canvas>
         </figure>
         <figure>
-          <figcaption id="cap-a-state">Figure 4: Norm of error ||e₁||₂ &amp; ||e₂||₂ (settles at t ≤ 0.78s)</figcaption>
+          <figcaption id="cap-a-state">Figure 4: Norm of error ||e₁||₂ &amp; ||e₂||₂</figcaption>
           <canvas id="cv-a-state"></canvas>
         </figure>
       </div>
@@ -1457,7 +1457,7 @@ canvas {
           <div class="eq" style="margin-top:6px;"><sup>C</sup><sub>0</sub>D<sup>0.89</sup> σ<sub>ρ</sub> = 4 σ<sub>ρ</sub> − 21 x<sub>ρ</sub> + ∑ (b<sub>ρϱ</sub> + Δb<sub>ρϱ</sub>(ς)) f<sub>ϱ</sub>(x<sub>ϱ</sub>)</div>
         </div>
         <div class="sub" style="font-size:.82rem;">
-          Inertial (second-order) dynamics transformed into 16 first-order states. Non-zero cross term: $-(c_\rho - (a_\rho-\theta_\rho)\theta_\rho) = -(1 - (-4)(5)) = -21$.
+          Inertial (second-order) dynamics transformed into 16 first-order states. Non-zero cross term: &minus;(<i>c</i><sub>ρ</sub> &minus; (<i>a</i><sub>ρ</sub> &minus; θ<sub>ρ</sub>)θ<sub>ρ</sub>) = &minus;(1 &minus; (&minus;4)(5)) = &minus;21.
         </div>
       </div>
 
@@ -2901,7 +2901,7 @@ canvas {
         { name: '‖e₃‖₂', data: norms[2], color: colors.ok }
       ], maxN);
     } else {
-      if (capState) capState.textContent = 'Figure 4: Norm of error ||e₁||₂ & ||e₂||₂ (settles at t ≤ 0.78s)';
+      if (capState) capState.textContent = 'Figure 4: Norm of error ||e₁||₂ & ||e₂||₂';
       const norm1 = new Float64Array(res.N + 1);
       const norm2 = new Float64Array(res.N + 1);
       for (let m = 0; m <= res.N; m++) {
