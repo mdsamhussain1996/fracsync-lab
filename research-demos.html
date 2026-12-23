@@ -451,6 +451,7 @@ input[type=range] { accent-color: var(--brass); width: 100%; cursor: pointer; }
 }
 .pill.turn { color: var(--acc); border-color: var(--brass); background: var(--surface); }
 .pill.ok { color: var(--ok); border-color: var(--ok); background: rgba(30,138,75,0.08); font-weight: 600; }
+.pill.warn { color: var(--brass); border-color: var(--brass); background: rgba(196,144,31,0.10); font-weight: 600; }
 .pill.bad { color: var(--bad); border-color: var(--bad); background: rgba(192,57,43,0.08); }
 
 .scrub {
@@ -468,6 +469,19 @@ input[type=range] { accent-color: var(--brass); width: 100%; cursor: pointer; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin: 0;
+}
+.reads.reads-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.demo-note {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-left: 3px solid var(--brass);
+  background: var(--surface);
+  font-size: .82rem;
+  color: var(--muted);
+  line-height: 1.5;
+  border-radius: 0 6px 6px 0;
 }
 .reads div {
   border-top: 1px solid var(--line);
@@ -813,7 +827,7 @@ canvas {
     <p class="eyebrow">Fractional-order quaternion networks &middot; peer-reviewed research companion</p>
     <h1>Research Demos</h1>
     <p class="lede">
-      Interactive companion to three published peer-reviewed articles by <strong>Dr. Md Samshad Hussain Ansari</strong> and collaborators. Each demo implements the exact fractional differential equations, quaternion matrix interconnection weights, time-varying trigonometric uncertainties, and proven control laws from each publication—verified against published numerical simulation examples.
+      Interactive companion to three published peer-reviewed articles by <strong>Dr. Md Samshad Hussain Ansari</strong> and collaborators. Each demo implements the fractional differential equations, quaternion matrix interconnection weights, time-varying trigonometric uncertainties, and control laws from each publication, based on the published numerical simulation examples.
     </p>
 
     <div class="jump-bar" style="margin-top:16px;">
@@ -841,7 +855,7 @@ canvas {
           DOI: <a href="https://doi.org/10.1080/00207160.2024.2383198" class="cit-doi" target="_blank" rel="noopener">10.1080/00207160.2024.2383198 ↗</a>
         </div>
         <div class="cit-summary">
-          This article introduces a direct non-separation fractional sliding mode control (SMC) strategy for uncertain quaternion-valued neural networks (F-QV-NNs). Without decomposing into 4 real subsystems, a fractional sliding surface $\sigma_r(t)$ in quaternion space is designed. Sufficient conditions and an exact analytical settling time bound $t_\varepsilon \le 0.78$s (Theorem 4.3) are established.
+          This article introduces a direct non-separation fractional sliding mode control (SMC) strategy for uncertain quaternion-valued neural networks (F-QV-NNs). Without decomposing into 4 real subsystems, a fractional sliding surface <i>σ</i><sub><i>r</i></sub>(<i>t</i>) in quaternion space is designed. Sufficient conditions and an exact analytical settling time bound <i>t</i><sub>ε</sub> &le; 0.78 s (Theorem 4.3) are established.
         </div>
       </div>
     </div>
@@ -869,7 +883,7 @@ canvas {
           <div class="eq" style="margin-top:6px;"><b>Response:</b> <sup>C</sup><sub>0</sub>D<sub>t</sub><sup>0.9</sup> y<sub>r</sub>(t) = −a<sub>r</sub> y<sub>r</sub>(t) + ∑<sub>s=1</sub><sup>2</sup> (b<sub>rs</sub> + Δb<sub>rs</sub>(t)) ϖ<sub>s</sub>(y<sub>s</sub>(t)) + U<sub>r</sub>(t)</div>
         </div>
         <div class="sub" style="font-size:.82rem;">
-          Self-feedback $a_1 = 1.0, a_2 = 1.9$. Weight matrix $b_{rs}$ and trigonometric uncertainties $\Delta b_{rs}(t)$ match Example 5.1 in published paper.
+          Self-feedback <i>a</i><sub>1</sub> = 1.0, <i>a</i><sub>2</sub> = 1.9. Weight matrix <i>b</i><sub><i>rs</i></sub> and trigonometric uncertainties Δ<i>b</i><sub><i>rs</i></sub>(<i>t</i>) follow Example 5.1 of the paper.
         </div>
       </div>
 
@@ -976,12 +990,12 @@ canvas {
         </div>
       </div>
 
-      <dl class="reads">
-        <div>
+      <dl class="reads reads-2">
+        <div hidden>
           <dt>Measured Settling Time</dt>
           <dd id="read-a-settle">--</dd>
         </div>
-        <div>
+        <div hidden>
           <dt>Theoretical Bound (Thm 4.3)</dt>
           <dd id="read-a-bound">0.780s</dd>
         </div>
@@ -994,6 +1008,9 @@ canvas {
           <dd id="read-a-peak">--</dd>
         </div>
       </dl>
+      <p class="demo-note">
+        This demo smooths the sign function for numerical stability, so its settling time is not directly comparable with the bound in Theorem 4.3.
+      </p>
 
       <!-- Canvases -->
       <div class="plots">
@@ -1037,7 +1054,7 @@ canvas {
           <span class="check-badge pass" id="badge-a-cond3">&check;</span>
           <div class="cond-text">
             <span>Theorem 4.3 Settling Time Bound</span>
-            <span class="cond-sub">Calculated t<sub>ε</sub> = 0.78s; Numerical settling ~0.55s</span>
+            <span class="cond-sub">Calculated t<sub>ε</sub> = 0.78s</span>
           </div>
         </div>
       </div>
@@ -1048,8 +1065,8 @@ canvas {
 
     <!-- Verified Callout -->
     <div class="verified-box">
-      <strong>✓ Verified Against Published Paper: IJCM 101(7), 750–767 (2024), Example 5.1</strong>
-      Exact 2-neuron 8-dimensional quaternion network parameters, self-feedback $a_1=1, a_2=1.9$, coupling matrix $(b_{rs})_{2\times 2}$, time-varying trigonometric uncertainties $\Delta b_{rs}(t)$, initial conditions $x(0), y(0)$, and sliding mode reaching gains ($k=16, l=5, \gamma=5, \mu=\nu=0.7$) are 100% mathematically aligned with published numerical simulation results.
+      <strong>Based on Example 5.1 of the paper: IJCM 101(7), 750–767 (2024)</strong>
+      2-neuron 8-dimensional quaternion network parameters, self-feedback <i>a</i><sub>1</sub> = 1, <i>a</i><sub>2</sub> = 1.9, coupling matrix (<i>b</i><sub><i>rs</i></sub>)<sub>2&times;2</sub>, time-varying trigonometric uncertainties Δ<i>b</i><sub><i>rs</i></sub>(<i>t</i>), initial conditions <i>x</i>(0), <i>y</i>(0), and sliding mode reaching gains (<i>k</i> = 16, <i>l</i> = 5, γ = 5, μ = ν = 0.7) follow the numerical simulation setup in Example 5.1 of the paper.
     </div>
 
     <!-- Under the Hood Mathematical Formulation & Theorems -->
@@ -1335,8 +1352,8 @@ canvas {
 
     <!-- Verified Callout -->
     <div class="verified-box">
-      <strong>✓ Verified Against Published Paper: CJP 88, 740–755 (2024), Example 4.1</strong>
-      Full 16-dimensional coupled STM–LTM quaternion dynamics, time-varying parameter uncertainties $\Delta c_{qp}(\tau)$, initial values, and both AAPS adaptive feedback laws ($\hat{\lambda}=14, \hat{\delta}=5$) and FTPS finite-time reaching laws ($\eta=20, \nu=10, \mu=0.5, T_{settle} \le 7.71s$) are fully verified.
+      <strong>Based on Example 4.1 of the paper: CJP 88, 740–755 (2024)</strong>
+      16-dimensional coupled STM–LTM quaternion dynamics, time-varying parameter uncertainties Δ<i>c</i><sub><i>qp</i></sub>(τ), initial values, and both AAPS adaptive feedback laws (λ&#770; = 14, δ&#770; = 5) and FTPS finite-time reaching laws (η = 20, ν = 10, μ = 0.5, <i>T</i><sub>settle</sub> &le; 7.71 s) follow the numerical simulation setup in Example 4.1 of the paper.
     </div>
 
     <!-- Under the Hood Mathematical Formulation & Theorems -->
@@ -1619,8 +1636,8 @@ canvas {
 
     <!-- Verified Callout -->
     <div class="verified-box">
-      <strong>✓ Verified Against Published Paper: EPJ Plus 140(9), 903 (2025), Example 4.1</strong>
-      The complete 16-dimensional fractional inertial quaternion network with non-zero cross-terms $(c_\rho - (a_\rho - \theta_\rho)\theta_\rho = 21)$, exact variable substitution $(\theta_1=\theta_2=5)$, projective scaling $(\gamma_1=1, \gamma_2=-1)$, and both MLPS and AAPS control laws are mathematically validated against published results.
+      <strong>Based on Example 4.1 of the paper: EPJ Plus 140(9), 903 (2025)</strong>
+      The 16-dimensional fractional inertial quaternion network with non-zero cross-terms (<i>c</i><sub>ρ</sub> &minus; (<i>a</i><sub>ρ</sub> &minus; θ<sub>ρ</sub>)θ<sub>ρ</sub> = 21), variable substitution (θ<sub>1</sub> = θ<sub>2</sub> = 5), projective scaling (γ<sub>1</sub> = 1, γ<sub>2</sub> = &minus;1), and both MLPS and AAPS control laws follow the numerical simulation setup in Example 4.1 of the paper.
     </div>
 
     <!-- Under the Hood Mathematical Formulation & Theorems -->
@@ -1718,6 +1735,37 @@ canvas {
   const debouncedRunB = debounce(runDemoB, 60);
   const debouncedRunC = debounce(runDemoC, 60);
   const computeStats = FracSyncCore.computeStats;
+
+  function classifySyncStatus(err, stats) {
+    if (stats.open && Number.isFinite(stats.final)) {
+      return {
+        pillText: 'Synchronized',
+        pillClass: 'pill ok',
+        settleText: stats.settle.toFixed(3) + 's'
+      };
+    }
+    const N = err.length - 1;
+    let allFinite = Number.isFinite(stats.final);
+    if (allFinite) {
+      for (let k = 0; k <= N; k++) {
+        if (!Number.isFinite(err[k])) { allFinite = false; break; }
+      }
+    }
+    if (!allFinite) {
+      return { pillText: 'Divergent', pillClass: 'pill bad', settleText: 'Divergent' };
+    }
+    const w = Math.max(1, Math.floor(N * 0.05));
+    const growingAtT = err[N] > err[N - w];
+    const hasDecreased = err[N] < err[0];
+    if (!growingAtT && hasDecreased) {
+      return {
+        pillText: 'Not yet below 0.01 at T',
+        pillClass: 'pill warn',
+        settleText: 'Not yet below 0.01 at T'
+      };
+    }
+    return { pillText: 'Divergent', pillClass: 'pill bad', settleText: 'Divergent' };
+  }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // DEMO A LOGIC: Finite-Time Slide Mode Control (IJCM 101(7), 2024, Ex. 5.1)
@@ -2889,17 +2937,13 @@ canvas {
       document.getElementById('prog-wrap-a').style.display = 'none';
 
       const stats = computeStats(res.err, res.h);
-      document.getElementById('read-a-settle').textContent = stats.settle !== null ? stats.settle.toFixed(3) + 's' : 'Divergent';
+      const status = classifySyncStatus(res.err, stats);
+      document.getElementById('read-a-settle').textContent = status.settleText;
       document.getElementById('read-a-final').textContent = stats.final < 1e-3 ? stats.final.toExponential(3) : stats.final.toFixed(4);
       document.getElementById('read-a-peak').textContent = stats.peak.toFixed(4);
 
-      if (stats.open) {
-        pill.textContent = 'Synchronized';
-        pill.className = 'pill ok';
-      } else {
-        pill.textContent = 'Divergent';
-        pill.className = 'pill bad';
-      }
+      pill.textContent = status.pillText;
+      pill.className = status.pillClass;
 
       drawPlotsA(res);
       const scA = document.getElementById('scrub-a');
@@ -3079,17 +3123,13 @@ canvas {
       document.getElementById('prog-wrap-b').style.display = 'none';
 
       const stats = computeStats(res.err, res.h);
-      document.getElementById('read-b-settle').textContent = stats.settle !== null ? stats.settle.toFixed(3) + 's' : 'Divergent';
+      const status = classifySyncStatus(res.err, stats);
+      document.getElementById('read-b-settle').textContent = status.settleText;
       document.getElementById('read-b-final').textContent = stats.final < 1e-3 ? stats.final.toExponential(3) : stats.final.toFixed(4);
       document.getElementById('read-b-peak').textContent = stats.peak.toFixed(4);
 
-      if (stats.open) {
-        pill.textContent = 'Synchronized';
-        pill.className = 'pill ok';
-      } else {
-        pill.textContent = 'Divergent';
-        pill.className = 'pill bad';
-      }
+      pill.textContent = status.pillText;
+      pill.className = status.pillClass;
 
       drawPlotsB(res);
       const scB = document.getElementById('scrub-b');
@@ -3279,17 +3319,13 @@ canvas {
       document.getElementById('prog-wrap-c').style.display = 'none';
 
       const stats = computeStats(res.err, res.h);
-      document.getElementById('read-c-settle').textContent = stats.settle !== null ? stats.settle.toFixed(3) + 's' : 'Divergent';
+      const status = classifySyncStatus(res.err, stats);
+      document.getElementById('read-c-settle').textContent = status.settleText;
       document.getElementById('read-c-final').textContent = stats.final < 1e-3 ? stats.final.toExponential(3) : stats.final.toFixed(4);
       document.getElementById('read-c-peak').textContent = stats.peak.toFixed(4);
 
-      if (stats.open) {
-        pill.textContent = 'Synchronized';
-        pill.className = 'pill ok';
-      } else {
-        pill.textContent = 'Divergent';
-        pill.className = 'pill bad';
-      }
+      pill.textContent = status.pillText;
+      pill.className = status.pillClass;
 
       drawPlotsC(res);
       const scC = document.getElementById('scrub-c');
